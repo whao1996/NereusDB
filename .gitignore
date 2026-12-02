@@ -10,6 +10,8 @@ node_modules
 bin
 frontend/dist
 /nereusdb
+# Windows 打包时下载的 WebView2 引导程序
+build/windows/nsis/MicrosoftEdgeWebview2Setup.exe
 
 # 系统与编辑器
 .DS_Store
