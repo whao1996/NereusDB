@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/*
+ * 颜色令牌分两套：@theme 里的值是深色基线，也是 Tailwind 生成工具类的来源；
+ * html[data-theme="light"] 只覆盖同名变量，因此背景、文字、边框等工具类
+ * 都会随主题切换，不需要在每个组件里写条件类名。
+ */
+@theme {
+  --color-bg: #0e1014;
+  --color-surface: #14171c;
+  --color-elevated: #1a1e25;
+  --color-line: #262b33;
+  --color-line-strong: #353d49;
+  --color-ink: #e7e9ec;
+  --color-muted: #98a0ab;
+  --color-faint: #6b7480;
+  --color-accent: #4d8dff;
+  --color-accent-soft: #16233a;
+  --color-ok: #3fb950;
+  --color-warn: #d29922;
+  --color-danger: #f85149;
+
+  /* 表格表头、单元格语义色与滚动条，深色与浅色各有一套取值。 */
+  --color-header: #171b21;
+  --color-selection: #2b4a7a;
+  --color-scroll: #2c323b;
+  --color-scroll-hover: #3a424e;
+  --color-cell-string: #9ece6a;
+  --color-cell-number: #e0af68;
+
+  /* 对象树按类型着色。 */
+  --color-kind-table: #9ece6a;
+  --color-kind-view: #bb9af7;
+  --color-kind-procedure: #7aa2f7;
+  --color-kind-function: #e0af68;
+  --color-kind-trigger: #f7768e;
+  --color-kind-event: #7dcfff;
+  --color-kind-database: #7aa2f7;
+
+  /* 编辑器内部配色，CodeMirror 主题直接引用这些变量。 */
+  --color-gutter: #4d5661;
+  --color-gutter-active: #8b93a1;
+  --color-editor-active: rgba(255, 255, 255, 0.03);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* 浅色主题 */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-elevated: #eceef2;
+  --color-line: #e1e5ea;
+  --color-line-strong: #cbd1da;
+  --color-ink: #1b1f26;
+  --color-muted: #5b6472;
+  --color-faint: #8b939f;
+  --color-accent: #2f6fe4;
+  --color-accent-soft: #e4edfd;
+  --color-ok: #17803d;
+  --color-warn: #9a6700;
+  --color-danger: #c92a2a;
+
+  --color-header: #f0f2f6;
+  --color-selection: #cddffb;
+  --color-scroll: #c6ccd6;
+  --color-scroll-hover: #adb5c0;
+  --color-cell-string: #2f7d32;
+  --color-cell-number: #a05a00;
+
+  --color-kind-table: #2f7d32;
+  --color-kind-view: #6f42c1;
+  --color-kind-procedure: #1d5fd0;
+  --color-kind-function: #a05a00;
+  --color-kind-trigger: #c2185b;
+  --color-kind-event: #0b7285;
+  --color-kind-database: #1d5fd0;
+
+  --color-gutter: #a7aeb9;
+  --color-gutter-active: #5b6472;
+  --color-editor-active: rgba(0, 0, 0, 0.03);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: default;
+  }
+
+  ::selection {
+    background: var(--color-selection);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-scroll);
+    background-clip: content-box;
+    border: 3px solid transparent;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scroll-hover);
+    background-clip: content-box;
+  }
+
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* 跟随系统时由脚本切换 data-theme，这里只兜住未挂载前的闪烁。 */
+  html {
+    background: var(--color-bg);
+  }
+}

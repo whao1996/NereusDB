@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=NereusDB
+Comment=MySQL 桌面客户端
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/NereusDB %u
+Terminal=false
+Type=Application
+Icon=NereusDB
+Categories=Utility;
+StartupWMClass=NereusDB
+
+ 

@@ -1,0 +1,49 @@
+schemaVersion: 1
+type: mysql
+goName: MySQL
+label: MySQL
+order: 10
+dialect: mysql
+icon: mysql
+defaultPort: 3306
+capabilities:
+  multipleDatabases: true
+  schemas: false
+  tableEdit: true
+  ddl: true
+  explain: true
+  routines: true
+  transactions: true
+fields:
+  - key: host
+    label: 主机
+    kind: string
+    default: 127.0.0.1
+    required: true
+  - key: port
+    label: 端口
+    kind: int
+    default: "3306"
+    min: 1
+    max: 65535
+  - key: user
+    label: 用户名
+    kind: string
+    default: root
+    required: true
+  - key: password
+    label: 密码
+    kind: secret
+  - key: database
+    label: 默认库
+    kind: string
+    placeholder: 可留空
+  - key: tls
+    label: TLS
+    kind: enum
+    default: preferred
+    options:
+      - disabled
+      - preferred
+      - required
+      - skip-verify

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NereusDB</title>
+    <script>
+      // 首帧前套用上次解析出的明暗，避免浅色用户启动时先闪一下深色。
+      // 背景色交给样式表按 data-theme 计算，这里不再写死颜色，
+      // 否则会盖过主题变量，让浅色模式顶着深色底。
+      (function () {
+        try {
+          var saved = localStorage.getItem("nereusdb.theme");
+          document.documentElement.dataset.theme =
+            saved === "light" || saved === "dark" ? saved : "dark";
+        } catch (error) {
+          // 存储不可用时保持默认深色。
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

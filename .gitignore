@@ -1,0 +1,25 @@
+# 本地工具缓存
+.task
+.wails
+
+# 依赖包
+frontend/node_modules
+node_modules
+
+# 构建产物
+bin
+frontend/dist
+/nereusdb
+
+# 系统与编辑器
+.DS_Store
+*.log
+.idea
+.vscode
+
+# 方案与设计文档，不纳入源码仓库
+/design/
+/analysis/
+
+# 工作区本地数据
+.workbuddy/
