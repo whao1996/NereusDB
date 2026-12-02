@@ -56,7 +56,7 @@ tasks:
       - go test -tags integration ./internal/driver/mysql -v
 
   check:
-    summary: Runs the same gates as CI
+    summary: 本地门禁：生成物同步、vet、测试、前端类型检查
     cmds:
       - go run ./cmd/gen-drivers --check
       - go vet ./internal/... ./cmd/... .

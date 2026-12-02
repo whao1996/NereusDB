@@ -28,7 +28,7 @@ Go + Wails v3 + React 的跨平台数据库客户端。
 ```bash
 task dev        # 开发模式，热重载
 task build      # 生产构建，产物在 bin/
-task check      # CI 同款门禁：生成物同步、vet、测试、类型检查
+task check      # 本地门禁：生成物同步、vet、测试、类型检查
 task generate   # 重新生成驱动声明与前端绑定
 task test       # Go 测试
 ```
@@ -145,7 +145,7 @@ wails3 task icon    # 生成 build/appicon.png 并重建成 build/darwin/icons.i
 
 1. 具体驱动只在 `main.go` 注册，`internal/driver` 不 import 任何子包。
 2. `internal/service` 以下不得 import `github.com/wailsapp/wails`。
-3. 生成物不手改，CI 跑 `go run ./cmd/gen-drivers --check`。
+3. 生成物不手改，`task check` 会跑 `go run ./cmd/gen-drivers --check`。
 
 违反任一条 `go test ./internal/arch` 会失败。
 
